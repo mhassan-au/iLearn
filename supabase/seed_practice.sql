@@ -14,6 +14,9 @@ select v.* from (values
 where exists (select 1 from public.activities a where a.id=v.activity_id and a.chapter_id='cia-triad')
 on conflict do nothing;
 
+-- A fresh database applies migrations before seeding the sample topic.
+select private.load_web_assurance_module();
+
 insert into private.quiz_keys(activity_id,question_id,correct_option_ids,explanation)
 select v.activity_id,v.id,v.correct,v.explanation from (values
 ('fundamentals','risk-statement','Fictional scenario: a shop has a public sharing link for a customer spreadsheet. Which statement is a risk rather than an observation?',array['o2'],'The risk statement connects the observed weakness to a plausible event and effect. The existence of the link is evidence.'),
